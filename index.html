@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuvora Linux / OS</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1b1b1b 100%);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Title metallic gradient */
+    h1 {
+      font-size: 3.5rem;
+      background: linear-gradient(90deg, #b8b8b8, #ffffff, #7a7a7a);
+      background-size: 400%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: metalShift 5s ease infinite;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.1);
+    }
+
+    @keyframes metalShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    p {
+      font-size: 1.2rem;
+      opacity: 0.8;
+      margin-top: -10px;
+      text-align: center;
+      max-width: 600px;
+    }
+
+    .badge {
+      margin-top: 2rem;
+      background: #1f1f1f;
+      border-radius: 999px;
+      padding: 0.8rem 1.8rem;
+      font-weight: 600;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+    }
+
+    .badge span {
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.6; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    footer {
+      position: absolute;
+      bottom: 20px;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .orbit {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255,255,255,0.1);
+      animation: spin 10s linear infinite;
+    }
+
+    .dot {
+      position: absolute;
+      top: -5px;
+      left: 95px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #00f5ff;
+      box-shadow: 0 0 10px #00f5ff;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Button styling */
+    .build-btn {
+      margin-top: 40px;
+      background: transparent;
+      color: #aaa;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      padding: 0.8rem 1.8rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .build-btn:hover {
+      color: white;
+      border-color: rgba(255,255,255,0.3);
+      box-shadow: 0 0 10px rgba(255,255,255,0.1);
+    }
+
+    /* Modal styling */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 10;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      background: #1a1a1a;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(255,255,255,0.05);
+      transform: translateY(30px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .modal-overlay.active .modal {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .modal h2 {
+      margin-top: 0;
+      color: #fff;
+      font-size: 1.5rem;
+    }
+
+    .modal p {
+      font-size: 1rem;
+      color: #ccc;
+      margin: 1rem 0 2rem;
+    }
+
+    .close-btn {
+      background: #333;
+      color: #eee;
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1.4rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .close-btn:hover {
+      background: #444;
+    }
+  </style>
+</head>
+<body>
+  <div class="orbit">
+    <div class="dot"></div>
+  </div>
+
+  <h1>Nuvora Linux</h1>
+  <p>A new distro that uses KDE Plasma. Hooray!<br><br>
+     ⚙️ Nuvora OS is <strong>still being built</strong> — stay tuned for updates!</p>
+
+  <div class="badge">
+    <span>🚧</span> Under Construction
+  </div>
+
+  <button class="build-btn" id="buildBtn">Want to use the build versions?</button>
+
+  <footer>© 2025 Nuvora Project</footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h2>Build Versions</h2>
+      <p>🚧 Nuvora Linux builds are not available yet.<br><br>
+      We're still shaping the system — stability, UI polish, and features are in active development.</p>
+      <button class="close-btn" id="closeModal">Okay!</button>
+    </div>
+  </div>
+
+  <script>
+    const buildBtn = document.getElementById('buildBtn');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const closeModal = document.getElementById('closeModal');
+
+    buildBtn.addEventListener('click', () => {
+      modalOverlay.classList.add('active');
+    });
+
+    closeModal.addEventListener('click', () => {
+      modalOverlay.classList.remove('active');
+    });
+
+    // Close modal when clicking outside
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) {
+        modalOverlay.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>
